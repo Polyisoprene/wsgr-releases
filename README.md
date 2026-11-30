@@ -35,7 +35,7 @@ GET https://polyisoprene.github.io/wsgr-releases/latest.json
 ## 签名公钥
 
 ```
-ed25519: <公钥十六进制>
+ed25519: 3c418ae8d735d45cfa719922c5044a3c147f003562f6d619ae360187feb38478
 ```
 
 私钥仅由维护者本地持有，不进入任何仓库。
