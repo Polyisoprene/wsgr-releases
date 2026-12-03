@@ -1,60 +1,43 @@
-# WSGR Core 发布产物
+# WSGR 客户端下载与更新
 
-本仓库**只存放发布产物**（release assets）与更新清单，不包含源码。
+本仓库只发布客户端安装包、签名清单和分块附件，不包含私有项目源码。
 
-源码维护在私有仓库 `Polyisoprene/wsgr`。此处公开是为了让客户端能匿名检查更新和下载，
-避免依赖任何需要鉴权或随时可能失效的第三方存储。
+## 首次安装
 
-## 客户端如何检查更新
+在 Releases 下载对应平台的完整包，解压到可写目录。Linux 运行顶层 `wgr-client`，Windows 运行顶层 `wgr-client.exe`。保持完整目录结构，通过稳定启动器进入 GUI。
 
-```
-GET https://polyisoprene.github.io/wsgr-releases/latest.json
-```
+验证 0.9.0 → 0.9.1 自动更新时，先手动安装 **0.9.0**，运行顶层启动器，在登录页或主窗口打开“软件更新”。检查到 **0.9.1** 后下载，按界面提示重启更新。账号及游戏资源目录与安装目录分离。
 
-清单结构：
+- [GitHub Releases](https://github.com/Polyisoprene/wsgr-releases/releases)
+- [Gitee 国内发布仓](https://gitee.com/DMC_der/wsgr-releases/releases)
 
-```jsonc
-{
-  "version": "0.8.2",              // 语义化版本，对应 tag v0.8.2
-  "released_at": "2026-12-01T00:00:00Z",
-  "channel": "stable",             // stable | beta
-  "notes_url": "https://github.com/Polyisoprene/wsgr-releases/releases/tag/v0.8.2",
-  "artifacts": {
-    "daemon-linux-x64": {
-      "url": "https://github.com/Polyisoprene/wsgr-releases/releases/download/v0.8.2/wgr-daemon-linux-x64",
-      "sha256": "…",
-      "size": 19535728
-    }
-  }
-}
-```
+客户端匿名检查和下载，不需要 GitHub 或 Gitee 登录、Cookie 或发布令牌。来源可选自动、Gitee 或 GitHub，网络失败会保留已验证缓存并退避重试；也可手动检查。
 
-`latest.json` 与 `latest.json.sig` 成对发布。**客户端必须验证签名后才信任清单内容**，
-不能只依赖 HTTPS 或 GitHub 的完整性——账号或 DNS 被劫持时，签名是最后一道防线。
+## 更新协议
 
-## 签名公钥
+稳定渠道入口：
 
-```
-ed25519: 3c418ae8d735d45cfa719922c5044a3c147f003562f6d619ae360187feb38478
+- [GitHub Pages 清单](https://polyisoprene.github.io/wsgr-releases/latest.json)
+- [Gitee 清单](https://gitee.com/DMC_der/wsgr-releases/raw/main/latest.json)
+
+两个入口发布同一份 v1 Ed25519 签名信封：`envelope_version`、`key_id`、`payload`、`signature`。`payload` 为原始 JSON 字节的 Base64 编码，签名覆盖解码后的原始字节。签名位于信封内部。
+
+客户端使用内置 `release-1` 公钥验签，再检查版本、时效、平台、安装布局、来源与大小上限。完整包由固定 4 MiB 块组成，末块可短；逐块及整包均验证 SHA-256，完成后才允许安装。分块附件和旧版本完整包保留供恢复下载。
+
+公开 Ed25519 公钥（hex）：
+
+```text
+3c418ae8d735d45cfa719922c5044a3c147f003562f6d619ae360187feb38478
 ```
 
-私钥仅由维护者本地持有，不进入任何仓库。
+发布私钥只保存在维护者本机。不要向客户端添加发布凭据或替换信任公钥。
 
-## 产物命名
+## 附件
 
-```
-wgr-daemon-linux-x64
-wgr-daemon-windows-x64.exe
-wgr-web-linux-x64
-wsgr-client-<tag>-linux.tar.gz     # 含 Qt GUI 的完整客户端
-wsgr-client-<tag>-windows.zip
-```
+- `wsgr-client-v<版本>-linux.tar.gz` / `wsgr-client-v<版本>-windows.zip`：首次安装完整包。
+- `<版本>-client-<平台>-x64-chunk-NNNN.bin`：自动更新分块。
+- `envelope.json`：该版本签名信封，稳定渠道提升时原样复制为 `latest.json`。
+- `payload.json`：签名对应的原始清单字节。
+- `SHA256SUMS`：附件完整性摘要；手动校验时在同一目录执行 `sha256sum -c SHA256SUMS --ignore-missing`。
 
-## 手动验证
-
-```bash
-curl -fsSLO https://polyisoprene.github.io/wsgr-releases/latest.json
-curl -fsSLO https://polyisoprene.github.io/wsgr-releases/latest.json.sig
-sha256sum -c <<< "$(jq -r '.artifacts["daemon-linux-x64"].sha256' latest.json)  wgr-daemon-linux-x64"
-```
-
+SHA-256 文件用于检查下载完整性；客户端的发布身份校验由内置公钥和签名完成。
