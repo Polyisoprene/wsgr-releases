@@ -6,7 +6,9 @@
 
 在 Releases 下载对应平台的完整包，解压到可写目录。Linux 运行顶层 `wgr-client`，Windows 运行顶层 `wgr-client.exe`。保持完整目录结构，通过稳定启动器进入 GUI。
 
-验证 0.9.0 → 0.9.1 自动更新时，先手动安装 **0.9.0**，运行顶层启动器，在登录页或主窗口打开“软件更新”。检查到 **0.9.1** 后下载，按界面提示重启更新。账号及游戏资源目录与安装目录分离。
+当前稳定版为 **0.9.3**，包含演习接入任务队列及 Windows 更新进程身份修复。首次安装请下载 0.9.3 完整包；已有版本可在“软件更新”中检查并下载 0.9.3，按提示重启更新。账号及游戏资源目录与安装目录分离。
+
+旧 Windows 0.9.0 / 0.9.1 的安装根启动器若提示“无法确认客户端或服务进程身份”，请先正常退出客户端，按[独立启动器补丁说明](https://github.com/Polyisoprene/wsgr-releases/releases/tag/windows-launcher-fix-6f56d37f3df6)替换最外层 `wgr-client.exe`，然后继续在线更新。新解压的 0.9.3 完整包已包含修复。
 
 - [GitHub Releases](https://github.com/Polyisoprene/wsgr-releases/releases)
 - [Gitee 国内发布仓](https://gitee.com/DMC_der/wsgr-releases/releases)
