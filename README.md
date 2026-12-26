@@ -6,9 +6,11 @@
 
 在 Releases 下载对应平台的完整包，解压到可写目录。Linux 运行顶层 `wgr-client`，Windows 运行顶层 `wgr-client.exe`。保持完整目录结构，通过稳定启动器进入 GUI。
 
-当前稳定版为 **0.9.7**，修复官方 0.0.652.1 地图数据移除 route_num 后出征寻路报错的问题（按允许路线/next_node 回退），并包含 0.9.6 的主服换线与 main 其余改动（含决战 D1–D5b 等）。首次安装请下载 0.9.7 完整包；已有版本可在“软件更新”中检查并下载 0.9.7，按提示重启更新。账号及游戏资源目录与安装目录分离。
+当前稳定版为 **0.9.8**。本版修复游戏更新后出征可能在起点解析地图失败的问题。主线与活动按本场条件和权重寻路，迂回与移动使用同一目标。已有客户端可在“软件更新”中下载并按提示重启。账号和游戏资源目录与安装目录分离。
 
-旧 Windows 0.9.0 / 0.9.1 的安装根启动器若提示“无法确认客户端或服务进程身份”，请先正常退出客户端，按[独立启动器补丁说明](https://github.com/Polyisoprene/wsgr-releases/releases/tag/windows-launcher-fix-6f56d37f3df6)替换最外层 `wgr-client.exe`，然后继续在线更新。新解压的 0.9.7 完整包已包含修复。
+[Windows 完整包](https://github.com/Polyisoprene/wsgr-releases/releases/download/v0.9.8/wsgr-client-v0.9.8-windows.zip) · [Linux 完整包](https://github.com/Polyisoprene/wsgr-releases/releases/download/v0.9.8/wsgr-client-v0.9.8-linux.tar.gz) · [Gitee 国内下载](https://gitee.com/DMC_der/wsgr-releases/releases/tag/v0.9.8)
+
+旧 Windows 0.9.0 / 0.9.1 的安装根启动器若提示“无法确认客户端或服务进程身份”，请先正常退出客户端，按[独立启动器补丁说明](https://github.com/Polyisoprene/wsgr-releases/releases/tag/windows-launcher-fix-6f56d37f3df6)替换最外层 `wgr-client.exe`，然后继续在线更新。新解压的 0.9.8 完整包已包含修复。
 
 - [GitHub Releases](https://github.com/Polyisoprene/wsgr-releases/releases)
 - [Gitee 国内发布仓](https://gitee.com/DMC_der/wsgr-releases/releases)
@@ -24,7 +26,7 @@
 
 两个入口发布同一份 v1 Ed25519 签名信封：`envelope_version`、`key_id`、`payload`、`signature`。`payload` 为原始 JSON 字节的 Base64 编码，签名覆盖解码后的原始字节。签名位于信封内部。
 
-客户端使用内置 `release-1` 公钥验签，再检查版本、时效、平台、安装布局、来源与大小上限。完整包由固定 4 MiB 块组成，末块可短；逐块及整包均验证 SHA-256，完成后才允许安装。分块附件和旧版本完整包保留供恢复下载；v0.9.3/v0.9.4 的发布附件、0.9.0/0.9.1 原始 r1 归档及 0.9.0–0.9.5 的完整包以 GitHub 发布页为准；v0.9.6 完整包仍在 Gitee 对应发布页。
+客户端使用内置 `release-1` 公钥验签，再检查版本、时效、平台、安装布局、来源与大小上限。安装包按 4 MiB 分块，末块可短于 4 MiB。逐块与整包的 SHA-256 全部通过后才允许安装。历史版本完整包请从 [GitHub 发布页](https://github.com/Polyisoprene/wsgr-releases/releases)下载。
 
 公开 Ed25519 公钥（hex）：
 
